@@ -1,8 +1,8 @@
 # charlene-hsu.github.io
 
-My personal site and blog, with a black-and-white terminal look. Live at **<https://charlene-hsu.github.io>**.
+My personal site and blog, with a black-and-white terminal look. Live at **<https://wowkfccc.link>**.
 
-Built with React 19, Vite, Tailwind CSS v4, TypeScript, Base UI and TanStack Router, prerendered to static HTML and published on GitHub Pages.
+Built with React 19, Vite, Tailwind CSS v4, TypeScript, Base UI and TanStack Router, prerendered to static HTML and served by nginx on a self-hosted k3s cluster behind Cloudflare Tunnel.
 
 - **Pages:** Home, About, Skills, Experience, Projects, Blog (list with tag filters, one page per post), Friends and Contact, each in `/en/…` and `/zh-TW/…`.
 - **Home:** name and tagline, the self-introduction, status and local clock, shortcuts to recently updated or pinned projects and posts, and a tech marquee.
@@ -169,13 +169,12 @@ Any list (projects, friends, skills, highlights, tags, …) can be left empty, s
 
 ## Deploying
 
-The site deploys itself to GitHub Pages from GitHub Actions.
+The site is self-hosted: a container image runs on a k3s cluster at home and Cloudflare Tunnel connects <https://wowkfccc.link> to it. The Kubernetes manifests live in a separate repository (`manifest`).
 
-1. The repository is named **`charlene-hsu.github.io`**, so the site lives at the root: <https://charlene-hsu.github.io>. No DNS or `CNAME` file is needed.
-2. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions** (once).
-3. Push to `main`. The **Deploy** workflow runs `pnpm check`, `pnpm test` and `pnpm build`, then publishes `dist/`.
+1. Push to `main`. The **Publish container image** workflow runs `pnpm check`, `pnpm test` and `pnpm build` (with `BASE_PATH=/`), then builds the [Dockerfile](Dockerfile) (nginx serving `dist/`, port 8080) and pushes `ghcr.io/charlene-hsu/portfolio:<short-sha>` and `:main` for `linux/amd64` and `linux/arm64`.
+2. In the `manifest` repository, set the new `<short-sha>` tag in `apps/portfolio/kustomization.yaml` and apply it.
 
-Pull requests and other branches run the **CI** workflow (lint, format, test, build) without deploying. If you ever move the site to a repository with another name, set the repository variable `BASE_PATH` to `/<repo-name>/`.
+Pull requests and other branches run the **CI** workflow (lint, format, test, build) without publishing. To try the image locally: `pnpm build`, then `docker build -t portfolio .` and `docker run -p 8080:8080 portfolio`.
 
 ## Troubleshooting
 

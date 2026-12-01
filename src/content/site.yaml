@@ -1,4 +1,4 @@
-# TODO: Update meta.url, meta.repoUrl, and meta.siteName with your production domain and identity
+# Production origin: canonical URLs, sitemap and Open Graph use meta.url.
 meta:
   siteName:
     en: wowkfccc
@@ -9,7 +9,7 @@ meta:
   description:
     en: Software engineer from FJU Medical Informatics and Innovative Applications, trying to do some contribution to society.
     zh-TW: 來自輔大醫資學程的學生開發者，也許我的專案會對社會有幫助。
-  url: https://charlene-hsu.github.io
+  url: https://wowkfccc.link
   repoUrl: https://github.com/Charlene-HSU/charlene-hsu.github.io
 
 nav:

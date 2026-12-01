@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Publish container image
 
 on:
   push:
@@ -8,16 +8,15 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  packages: write
 
 concurrency:
-  group: "pages"
+  group: "publish-image"
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build and Verify
+  image:
+    name: Build, verify and push image
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,24 +30,32 @@ jobs:
       - run: pnpm test
       - name: Build static site
         env:
-          # TODO: Update BASE_PATH if deploying to a project subpath (e.g. /repo-name/) instead of root (/)
+          # The site is served from the root of https://wowkfccc.link.
           BASE_PATH: ${{ vars.BASE_PATH || '/' }}
         run: pnpm build
       - name: Verify routeTree.gen.ts is up to date
         run: git diff --exit-code src/routeTree.gen.ts
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/portfolio
+          tags: |
+            type=sha,prefix=,format=short
+            type=raw,value=main
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

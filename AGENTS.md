@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository. This is a bilingual (English / Traditional Chinese) personal portfolio site with a black-and-white, terminal-inspired look. It has a home page (hero, status and tech marquee) plus one page each for About, Skills, Experience, Projects, Blog, Friends and Contact. The blog has a post list with tag filters and one page per post. The site is published as a static site on GitHub Pages. README.md is the public introduction and quick start; keep implementation and operational details here. `CLAUDE.md` is a symlink to this file, so maintain one shared agent guide.
+Guidance for AI coding agents working in this repository. This is a bilingual (English / Traditional Chinese) personal portfolio site with a black-and-white, terminal-inspired look. It has a home page (hero, status and tech marquee) plus one page each for About, Skills, Experience, Projects, Blog, Friends and Contact. The blog has a post list with tag filters and one page per post. The site is a static build served by nginx on a self-hosted k3s cluster (see [Production deployment](#production-deployment)). README.md is the public introduction and quick start; keep implementation and operational details here. `CLAUDE.md` is a symlink to this file, so maintain one shared agent guide.
 
 The visual and engineering conventions are modeled on the [SITCON 2027 CFP site](https://github.com/sitcon-tw/2027-cfp) (MIT). Borrow its layout ideas and rules, never its branding, photos, copy or other assets.
 
@@ -37,7 +37,8 @@ React 19, Vite, Tailwind CSS v4, TypeScript, pnpm (npm, yarn and bun are blocked
 - `fonts/`: self-hosted fonts. `public/`: files copied directly to the build output.
 - `scripts/`: `prerender.mjs`, `fetch-og.mjs`, `build-sitemap.mjs`.
 - `vite.config.ts`: base path, YAML plugin, font subsetting, image presets, router generation.
-- `.github/workflows/`: CI and the GitHub Pages deployment.
+- `Dockerfile`, `nginx.conf`: the production image.
+- `.github/workflows/`: CI and the image publishing workflow.
 
 ## User-facing content
 
@@ -327,17 +328,18 @@ Fonts are self-hosted (OFL). Never load fonts from a CDN. Noto Sans TC is large,
 
 ## Production deployment
 
-The site is built and published by GitHub Actions to GitHub Pages. In the repository settings, Pages uses **GitHub Actions** as its source (no `gh-pages` branch).
+The site is self-hosted at `https://wowkfccc.link`: nginx serves the static build in a container on a home k3s cluster, and Cloudflare Tunnel carries traffic to it (TLS ends at Cloudflare). The Kubernetes manifests live in a separate repository (`~/Desktop/manifest`, `apps/portfolio/`); this repository only produces the image.
 
-1. A push to `main` (or a manual run) of the deploy workflow runs `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test`, and `pnpm build` with the right `BASE_PATH`, uploads `dist/` with `actions/upload-pages-artifact`, and deploys it with `actions/deploy-pages`.
-2. `BASE_PATH` sets Vite's `base` and the router's `basepath`: `/` for a user site (`<user>.github.io`) or a custom domain, `/<repo>/` for a project site. Canonical URLs always use the production origin from `site.yaml`.
+1. A push to `main` (or a manual run) of `deploy.yml` runs `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test`, and `pnpm build` with `BASE_PATH=/`, then builds the `Dockerfile` and pushes `ghcr.io/<owner>/portfolio:<short-sha>` and `:main` (amd64 and arm64).
+2. `Dockerfile` copies `dist/` into `nginx-unprivileged` (port 8080). `nginx.conf` mirrors the static-host behavior below: `<path>/` serves `index.html`, a directory without a trailing slash redirects with 308, and anything else gets `404.html`.
+3. `BASE_PATH` sets Vite's `base` and the router's `basepath`. It is `/` for the custom domain. Canonical URLs always use the production origin from `site.yaml` (`meta.url`).
 
-GitHub Pages has no single-page-app fallback and no custom response headers or redirects, so:
+The site is still built as if for a plain static host with no single-page-app fallback, so it can move between hosts:
 
 - `scripts/prerender.mjs` renders `/`, `/en/` and `/zh-TW/` from the real React routes into static HTML. Pages must contain their headings, copy and links before JavaScript runs. Blog posts are part of the home page and are rendered with it. Keep rendering code free of browser-only calls outside effects, and use a fixed timezone (`Asia/Taipei`) for any time-dependent output so the HTML matches the client.
 - The `/` language redirect happens in the browser. The prerendered `/` shell carries the fallback links described under [Internationalization](#internationalization).
-- Set the router's trailing-slash behavior to match the Pages output (`/en/`) so canonical URLs match real URLs; check the TanStack Router docs for the option.
-- The build writes `404.html`, a bilingual not-found page; GitHub Pages serves it from the site root for any unknown path. Its root carries `data-hydrate="false"`, so `main.tsx` renders it fresh for the requested URL instead of hydrating HTML rendered for another path.
+- Set the router's trailing-slash behavior to match the static output (`/en/`) so canonical URLs match real URLs; check the TanStack Router docs for the option.
+- The build writes `404.html`, a bilingual not-found page; nginx (`error_page 404`) serves it for any unknown path. Its root carries `data-hydrate="false"`, so `main.tsx` renders it fresh for the requested URL instead of hydrating HTML rendered for another path.
 - The Content Security Policy is a `<meta http-equiv="Content-Security-Policy">` tag. `frame-src` allows only `https://www.youtube-nocookie.com`. Meta CSP does not support every directive (for example `frame-ancestors`).
 - `scripts/build-sitemap.mjs` generates `sitemap.xml` from the public page list and production canonicals; do not maintain a separate XML file in `public/`.
 
@@ -345,7 +347,7 @@ To check a production build locally, build with the production `BASE_PATH` and s
 
 ## Continuous integration
 
-`ci.yml` runs on every pull request and every push to a non-deploy branch. Its jobs mirror `pnpm check` plus the build:
+`ci.yml` runs on every pull request and every push to a branch other than `main`. Its jobs mirror `pnpm check` plus the build:
 
 - **Lint** runs `pnpm lint`.
 - **Format** runs `pnpm format:check`.

@@ -38,13 +38,13 @@ items:
 
 exchange:
   name: wow肯德基爺爺欸
-  url: https://charlene-hsu.github.io
+  url: https://wowkfccc.link
   description:
     en: Trying ot be a software engineer.
     zh-TW: 大佬別電，群除我佬
-  avatar: https://charlene-hsu.github.io/avatar.jpeg
+  avatar: https://wowkfccc.link/avatar.jpeg
   # 88×31 badge in public/ (e.g. badge-88x31.png). Remove the line if you have none.
-  # badge: https://charlene-hsu.github.io/badge-88x31.png
+  # badge: https://wowkfccc.link/badge-88x31.png
   apply: mailto:hsu960919@gmail.com
   rules:
     en: |
