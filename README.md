@@ -169,10 +169,10 @@ Any list (projects, friends, skills, highlights, tags, …) can be left empty, s
 
 ## Deploying
 
-The site is self-hosted: a container image runs on a k3s cluster at home and Cloudflare Tunnel connects <https://wowkfccc.link> to it. The Kubernetes manifests live in a separate repository (`manifest`).
+The site is self-hosted: a container image runs on a k3s cluster at home and Cloudflare Tunnel connects <https://wowkfccc.link> to it. The Kubernetes manifests live in the separate `gitops-kubernetes-platform` repository, which Argo CD deploys from.
 
 1. Push to `main`. The **Publish container image** workflow runs `pnpm check`, `pnpm test` and `pnpm build` (with `BASE_PATH=/`), then builds the [Dockerfile](Dockerfile) (nginx serving `dist/`, port 8080) and pushes `ghcr.io/charlene-hsu/portfolio:<short-sha>` and `:main` for `linux/amd64` and `linux/arm64`.
-2. In the `manifest` repository, set the new `<short-sha>` tag in `apps/portfolio/kustomization.yaml` and apply it.
+2. The workflow's `release` job commits `chore(web): deploy <short-sha>` to `gitops-kubernetes-platform`, pinning the new image in `apps/web/deployment.yaml`. Argo CD rolls it out within a few minutes. This needs the repository secret `GITOPS_TOKEN`: a fine-grained token limited to `gitops-kubernetes-platform` with **Contents: Read and write**. To roll back, revert that commit in the GitOps repository.
 
 Pull requests and other branches run the **CI** workflow (lint, format, test, build) without publishing. To try the image locally: `pnpm build`, then `docker build -t portfolio .` and `docker run -p 8080:8080 portfolio`.
 

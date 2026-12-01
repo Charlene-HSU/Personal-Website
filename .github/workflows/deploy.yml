@@ -18,6 +18,9 @@ jobs:
   image:
     name: Build, verify and push image
     runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+      short-sha: ${{ steps.sha.outputs.short }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -43,6 +46,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Short commit SHA
+        id: sha
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
       - name: Image tags
         id: meta
         uses: docker/metadata-action@v5
@@ -52,6 +58,7 @@ jobs:
             type=sha,prefix=,format=short
             type=raw,value=main
       - name: Build and push
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -59,3 +66,44 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+  release:
+    name: Deploy to k3s (update GitOps repository)
+    needs: image
+    runs-on: ubuntu-latest
+    env:
+      # Fine-grained token: only Charlene-HSU/gitops-kubernetes-platform, Contents read and write.
+      GITOPS_TOKEN: ${{ secrets.GITOPS_TOKEN }}
+    steps:
+      - name: Skip without GITOPS_TOKEN
+        if: env.GITOPS_TOKEN == ''
+        run: echo "::notice::GITOPS_TOKEN is not set; update apps/web/deployment.yaml in the GitOps repository by hand."
+      - uses: actions/checkout@v4
+        if: env.GITOPS_TOKEN != ''
+        with:
+          repository: Charlene-HSU/gitops-kubernetes-platform
+          ref: main
+          token: ${{ secrets.GITOPS_TOKEN }}
+          path: gitops
+      - name: Pin the new image and push
+        if: env.GITOPS_TOKEN != ''
+        working-directory: gitops
+        env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+          SHORT_SHA: ${{ needs.image.outputs.short-sha }}
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::unexpected digest '$DIGEST'"; exit 1; }
+          file=apps/web/deployment.yaml
+          image="ghcr.io/charlene-hsu/portfolio:${SHORT_SHA}@${DIGEST}"
+          sed -i -E "s#^( *image: )ghcr\.io/charlene-hsu/portfolio:[^ ]+\$#\1${image}#" "$file"
+          grep -qF "image: ${image}" "$file" || { echo "::error::image line not found in $file"; exit 1; }
+          if git diff --quiet; then echo "Already deployed: ${image}"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "chore(web): deploy ${SHORT_SHA}" -m "Source: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase -q origin main
+          done
+          echo "::error::could not push to the GitOps repository"; exit 1
