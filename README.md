@@ -1,4 +1,4 @@
-# charlene-hsu.github.io
+# Personal-Website
 
 My personal site and blog, with a black-and-white terminal look. Live at **<https://wowkfccc.link>**.
 
@@ -26,8 +26,8 @@ corepack enable
 ### 2. Get the code and install dependencies
 
 ```bash
-git clone https://github.com/Charlene-HSU/charlene-hsu.github.io.git
-cd charlene-hsu.github.io
+git clone https://github.com/Charlene-HSU/Personal-Website.git
+cd Personal-Website
 pnpm install
 ```
 
