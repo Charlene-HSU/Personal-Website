@@ -117,7 +117,7 @@ describe("Content schemas and references", () => {
       if (item.cover) {
         expect(
           getProjectCoverAsset(item.cover),
-          `cover "${item.cover}" of "${item.id}" in src/assets/projects/ (webp, png, jpg, jpeg)`,
+          `cover "${item.cover}" of "${item.id}" in src/assets/projects/ (webp, png, jpg, jpeg, svg)`,
         ).toBeDefined();
       }
       if (item.body) {
@@ -147,7 +147,7 @@ describe("Content schemas and references", () => {
       if (friend.avatar) {
         expect(
           getFriendAvatarAsset(friend.avatar),
-          `avatar "${friend.avatar}" in src/assets/friends/ (webp, png, jpg, jpeg)`,
+          `avatar "${friend.avatar}" in src/assets/friends/ (webp, png, jpg, jpeg, svg)`,
         ).toBeDefined();
       }
       if (friend.badge) {

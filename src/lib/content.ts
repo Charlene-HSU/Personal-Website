@@ -96,14 +96,15 @@ const projectCoverModules = import.meta.glob<ResponsiveImageOutput | string>(
   },
 );
 
-const friendAvatarModules = import.meta.glob<ResponsiveImageOutput | string>(
-  "/src/assets/friends/*.{webp,png,jpg,jpeg}",
-  {
+const friendAvatarModules: Record<string, ResponsiveImageOutput | string> = {
+  ...import.meta.glob<ResponsiveImageOutput | string>("/src/assets/friends/*.{webp,png,jpg,jpeg}", {
     query: "?responsive",
     import: "default",
     eager: true,
-  },
-);
+  }),
+  // SVGs skip the ?responsive pipeline and render as a plain <img>.
+  ...import.meta.glob<string>("/src/assets/friends/*.svg", { import: "default", eager: true }),
+};
 
 const friendBadgeModules = import.meta.glob<string>(
   "/src/assets/friends/badges/*.{gif,png,webp,svg}",
