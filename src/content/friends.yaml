@@ -35,6 +35,14 @@ items:
     avatar: IMG_5297.jpg
     tags:
       - 特選電神
+  - name: "justAfish"
+    url: https://justafish1233.github.io/afish-web/
+    description:
+      en: cobing noobie is me
+      zh-TW: 這就是被大佬包圍的感覺嗎
+    avatar: avatar-sketch.jpg
+    tags:
+      - 醫資電神
 
 exchange:
   name: wow肯德基爺爺欸
