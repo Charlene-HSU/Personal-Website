@@ -43,6 +43,14 @@ items:
     avatar: avatar-sketch.jpg
     tags:
       - 醫資電神
+  - name: "Zhou"
+    url: https://zhfju.github.io/personal-resume/
+    description:
+      en: niLong
+      zh-TW: 開心農場說我菜死了
+    avatar: apple-touch-icon.png
+    tags:
+      - 醫資電神
 
 exchange:
   name: wow肯德基爺爺欸
