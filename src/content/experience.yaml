@@ -24,8 +24,8 @@ groups:
           start: "2026-09"
           end: null
         highlights:
-          - en: nothing now
-            zh-TW: 啥都沒有
+          - en: pass Medical Information Manager
+            zh-TW: 通過醫學資訊管理師
 
       - id: dtsh_student
         company:
@@ -112,6 +112,19 @@ groups:
         highlights:
           - en: A Machine Learning-Based Study on Server Load Prediction for Enhancing Energy Efficiency-A Case Study of Minecraft
             zh-TW: 基於機器學習之伺服器負載預測輔助節能效率研究:以Minecraft為例
+      - id: 2026medicalinformatics
+        company:
+          en: Medical Information Manager
+          zh-TW: 醫學資訊管理師
+        role:
+          en: pass
+          zh-TW: 檢定合格
+        period:
+          start: "2026-11"
+          end: "2026-11"
+        highlights:
+          - en: Obtained this certification during the first semester.
+            zh-TW: 大一第一學期取得此證照
 
   - id: Communities
     title:
