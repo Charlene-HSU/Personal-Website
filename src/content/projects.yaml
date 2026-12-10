@@ -1,31 +1,101 @@
-# TODO: Update projects with your real repositories, covers, and links
+# Projects shown on the Projects page, in this order. The first one is selected by default.
+#
+# Each item:
+#   id: also used in the URL (?p=<id>) and the body file name
+#   status: active | wip | archived
+#   period: start and end (YYYY-MM). `end: null` means Present.
+#   cover: optional image file in src/assets/projects/
+#   links: type is github | demo | docs (only public URLs)
+#   body: optional Markdown in md/projects/<id>.<lang>.md
 items:
-#  - id: awesome-cli
-#    name: awesome-cli
-#    status: active
-#    period:
-#      start: "2025-03"
-#      end: null
-#    featured: true
-#    tags:
-#      - TypeScript
-#      - Node.js
-#    cover: awesome-cli.webp
-#    summary:
-#      en: A small CLI tool for automating dev workflows.
-#      zh-TW: 自動化開發流程的小型 CLI 工具。
-#    links:
-#      - type: github
-#        url: https://github.com/you/awesome-cli
-#      - type: demo
-#        url: https://example.com
-#    embeds:
-#      - kind: card
-#        url: https://dev.to/you/awesome-cli
-#        title:
-#          en: Writing awesome-cli
-#          zh-TW: 開發 awesome-cli 的心得
-#        description:
-#          en: Architecture notes and lessons learned while building a zero-config workflow CLI.
-#          zh-TW: 建構零設定工作流 CLI 的架構筆記與經驗分享。
-#    body: projects/awesome-cli
+  - id: personal-website
+    name:
+      en: Personal Website
+      zh-TW: 個人網站
+    status: active
+    period:
+      start: "2026-10"
+      end: null
+    featured: true
+    tags:
+      - React
+      - TypeScript
+      - Tailwind CSS
+      - k3s
+    summary:
+      en: This site. A bilingual, terminal-styled portfolio with a blog, prerendered into static pages and served from my home k3s cluster.
+      zh-TW: 就是這個網站。中英雙語、終端機風格的作品集與部落格，預先渲染成靜態頁面，跑在我家裡的 k3s 叢集上。
+    links:
+      - type: github
+        url: https://github.com/Charlene-HSU/Personal-Website
+      - type: demo
+        url: https://wowkfccc.link
+    body: projects/personal-website
+
+  - id: status-web
+    name: Status-Web
+    status: active
+    period:
+      start: "2026-12"
+      end: null
+    tags:
+      - Go
+      - React
+      - Kubernetes
+    summary:
+      en: A public status page and a private ops dashboard for the services on my self-hosted k3s cluster.
+      zh-TW: 為自架 k3s 叢集上的服務做的公開狀態頁，以及需要登入的內部監控儀表板。
+    links:
+      - type: demo
+        url: https://status.wowkfccc.link
+    body: projects/status-web
+
+  - id: weekscope
+    name: Weekscope
+    status: wip
+    period:
+      start: "2026-12"
+      end: null
+    tags:
+      - FastAPI
+      - React
+      - PostgreSQL
+    summary:
+      en: A weekly planner that fits tasks around working hours, calendar events and deadlines, and warns when a deadline will be missed.
+      zh-TW: 依照工作時段、行事曆和截止日安排一週工作的規劃工具，來不及完成時會提早提醒。
+    links:
+      - type: github
+        url: https://github.com/Charlene-HSU/weekscope
+    body: projects/weekscope
+
+  - id: gongxu-radar
+    name:
+      en: gongxu-radar
+      zh-TW: 工序雷達
+    status: wip
+    period:
+      start: "2026-12"
+      end: null
+    tags:
+      - Python
+      - Next.js
+      - LINE
+    summary:
+      en: A scheduling assistant for interior design firms. Crews report delays on LINE, and it proposes a new schedule with as few changes as possible.
+      zh-TW: 給室內設計公司的工班調度助手：工班用 LINE 回報進度，系統試算影響並提出改動最少的重排方案。
+    body: projects/gongxu-radar
+
+  - id: discord-bot
+    name: Discord Bot
+    status: wip
+    period:
+      start: "2026-11"
+      end: null
+    tags:
+      - Python
+      - discord.py
+      - MCP
+    summary:
+      en: A Discord bot that forwards requests to Claude Code and an MCP server, then posts the results back to the channel.
+      zh-TW: 把 Discord 當成輸入介面的機器人：收到訊息後交給 Claude Code 與 MCP server 處理，再把結果回傳到頻道。
+    body: projects/discord-bot
