@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Pin } from "lucide-react";
-import { projects, site } from "@/lib/content";
+import { projectItems, site } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
 import { NavIcon } from "@/lib/icons";
 import { getShortcuts, type Shortcut } from "@/lib/shortcuts";
@@ -39,7 +39,7 @@ function ShortcutCard({ item }: { item: Shortcut }) {
       </span>
       <h3 className="font-mono text-lead font-bold text-foreground group-hover:text-green">
         {item.kind === "project"
-          ? t(projects.items.find((project) => project.id === item.id)?.name ?? item.id)
+          ? t(projectItems.find((project) => project.id === item.id)?.name ?? item.id)
           : item.title}
       </h3>
     </>

@@ -54,7 +54,7 @@ React 19, Vite, Tailwind CSS v4, TypeScript, pnpm (npm, yarn and bun are blocked
 | `profile.yaml`       | Name, title, location, timezone, tagline, status, stats, `about`, `intro`                                                                                                                              |
 | `skills.yaml`        | Skill groups and the marquee list                                                                                                                                                                      |
 | `experience.yaml`    | Experience page blocks (`groups`, e.g. education and competitions)                                                                                                                                     |
-| `projects.yaml`      | Projects, links and embeds                                                                                                                                                                             |
+| `projects.yaml`      | Project `groups` (tabs), projects, links and embeds                                                                                                                                                    |
 | `friends.yaml`       | Friend sites and the link-exchange card                                                                                                                                                                |
 | `contact.yaml`       | Email and contact links: `label`, `icon` (file in `src/assets/brands/`), optional `iconStyle` (`mono`/`color`), and exactly one of `url` (opens) or `text` (shown and copied, e.g. a Discord username) |
 | `md/`                | Markdown for About (`about.<lang>.md`) and projects (`projects/<id>.<lang>.md`)                                                                                                                        |
@@ -166,6 +166,7 @@ The blog has two kinds of page: the list (`/$lang/blog/`) and one page per post 
 ## Projects, embeds and link previews
 
 - Projects have **no per-project pages**. The Projects page shows a list of tiles and one detail panel: side by side from `md` up, with the tiles stacked above the panel on mobile. The selected project is kept in a validated search param (`?p=<id>`, `validateSearch`) so it can be shared without adding a route. Selecting a project replaces the search param without scrolling the page. Render the detail panel once (not one copy for desktop and another for mobile) so ids and images are not duplicated.
+- Projects are grouped in `projects.yaml` `groups` (`id`, localized `title`, `items`), for example University and High school. With more than one non-empty group, Base UI `Tabs` above the tiles switch groups (aria label `ui.sections.projects.groupsAriaLabel`); switching selects the group's first project, and `?p=` opens the tab that holds that project. Project ids are unique across groups; code reads the flat list from `projectItems` in `src/lib/content.ts`.
 - Panel content: cover, summary, link buttons, optional Markdown body (`body: projects/<id>` → `md/projects/<id>.<lang>.md`), and embeds.
 - Embed kinds:
   - `card`: link card. YAML fields win; missing title or description come from the link-preview cache.
@@ -292,7 +293,7 @@ Fonts are self-hosted (OFL). Never load fonts from a CDN. Noto Sans TC is large,
 | `size-control-icon` | 36      | 36     | Icon-only buttons                                          |
 | `pt-header`         | 88      | 76     | Height of the overlaid header; pages pad their top with it |
 
-**Corner rule.** Tiles that sit next to each other (side by side or stacked) read as one shape: their **outer** corners are `xl` and their **inner** corners are `sm`. Examples: the status and clock cards, the project list and its detail panel. Set these per tile at the call site, for example `<Card className="rounded-l-xl">`.
+**Corner rule.** Tiles that sit next to each other (side by side or stacked) read as one shape: their **outer** corners are `xl` and their **inner** corners are `sm`. Example: the status and clock cards. The Projects page is the exception: at the owner's request its tiles, detail panel and group tabs have square corners (`rounded-none`). Set these per tile at the call site, for example `<Card className="rounded-l-xl">`.
 
 **Section layout.** Sections line up down the page and spacing reads as one rhythm. Copy the shell from an existing section instead of picking new numbers.
 

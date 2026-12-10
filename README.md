@@ -97,27 +97,32 @@ If a post exists in only one language, both language versions of the site show i
 
 ### Add a project
 
-Add an item to `src/content/projects.yaml`:
+Projects are grouped by period (for example University and High school); each group is a tab on the Projects page. Add an item to a group in `src/content/projects.yaml`:
 
 ```yaml
-items:
-  - id: my-project # used in the URL: /en/projects/?p=my-project
-    name: My Project
-    status: active # active | wip | archived
-    period:
-      start: "2026-09"
-      end: null # null = still going
-    tags: [TypeScript, React]
-    cover: my-project.png # optional, file in src/assets/projects/
-    summary:
-      en: One-line summary.
-      zh-TW: 一句話介紹。
-    links: # optional
-      - type: github # github | demo | docs
-        url: https://github.com/Charlene-HSU/my-project
-    body: projects/my-project # optional, md/projects/my-project.<lang>.md
-    updated: "2026-10" # optional, for the Home shortcuts
-    pinned: true # optional
+groups:
+  - id: university # one tab per group; empty groups are hidden
+    title:
+      en: University
+      zh-TW: 大學
+    items:
+      - id: my-project # used in the URL: /en/projects/?p=my-project
+        name: My Project
+        status: active # active | wip | archived
+        period:
+          start: "2026-09"
+          end: null # null = still going
+        tags: [TypeScript, React]
+        cover: my-project.png # optional, file in src/assets/projects/
+        summary:
+          en: One-line summary.
+          zh-TW: 一句話介紹。
+        links: # optional
+          - type: github # github | demo | docs
+            url: https://github.com/Charlene-HSU/my-project
+        body: projects/my-project # optional, md/projects/my-project.<lang>.md
+        updated: "2026-10" # optional, for the Home shortcuts
+        pinned: true # optional
 ```
 
 ### Home shortcuts

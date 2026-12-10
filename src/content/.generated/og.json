@@ -19,11 +19,80 @@
     "siteName": "status.wowkfccc.link",
     "fetchedAt": "2026-12-10T04:05:53.496Z"
   },
-  "https://github.com/Charlene-HSU/weekscope": {
-    "url": "https://github.com/Charlene-HSU/weekscope",
-    "title": "GitHub - Charlene-HSU/weekscope",
-    "description": "Contribute to Charlene-HSU/weekscope development by creating an account on GitHub.",
+  "https://scope.wowkfccc.link/": {
+    "url": "https://scope.wowkfccc.link/",
+    "title": "Weekscope",
+    "siteName": "scope.wowkfccc.link",
+    "fetchedAt": "2026-12-10T04:54:16.284Z"
+  },
+  "https://github.com/Charlene-HSU/LogPlayerAction_paper": {
+    "url": "https://github.com/Charlene-HSU/LogPlayerAction_paper",
+    "title": "GitHub - Charlene-HSU/LogPlayerAction_paper: support folia",
+    "description": "support folia. Contribute to Charlene-HSU/LogPlayerAction_paper development by creating an account on GitHub.",
     "siteName": "GitHub",
-    "fetchedAt": "2026-12-10T04:05:54.192Z"
+    "fetchedAt": "2026-12-10T04:54:16.867Z"
+  },
+  "https://github.com/Charlene-HSU/2026TISF_Kmeans": {
+    "url": "https://github.com/Charlene-HSU/2026TISF_Kmeans",
+    "title": "GitHub - Charlene-HSU/2026TISF_Kmeans",
+    "description": "Contribute to Charlene-HSU/2026TISF_Kmeans development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:17.399Z"
+  },
+  "https://github.com/Charlene-HSU/mlp_player_classifier": {
+    "url": "https://github.com/Charlene-HSU/mlp_player_classifier",
+    "title": "GitHub - Charlene-HSU/mlp_player_classifier",
+    "description": "Contribute to Charlene-HSU/mlp_player_classifier development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:17.859Z"
+  },
+  "https://github.com/Charlene-HSU/MLRLoadPredictor": {
+    "url": "https://github.com/Charlene-HSU/MLRLoadPredictor",
+    "title": "GitHub - Charlene-HSU/MLRLoadPredictor",
+    "description": "Contribute to Charlene-HSU/MLRLoadPredictor development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:18.339Z"
+  },
+  "https://github.com/Charlene-HSU/orchestrator-core": {
+    "url": "https://github.com/Charlene-HSU/orchestrator-core",
+    "title": "GitHub - Charlene-HSU/orchestrator-core",
+    "description": "Contribute to Charlene-HSU/orchestrator-core development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:18.936Z"
+  },
+  "https://github.com/Charlene-HSU/MinecraftPlayerSIM": {
+    "url": "https://github.com/Charlene-HSU/MinecraftPlayerSIM",
+    "title": "GitHub - Charlene-HSU/MinecraftPlayerSIM",
+    "description": "Contribute to Charlene-HSU/MinecraftPlayerSIM development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:19.396Z"
+  },
+  "https://github.com/Charlene-HSU/minecraftStartBot": {
+    "url": "https://github.com/Charlene-HSU/minecraftStartBot",
+    "title": "GitHub - Charlene-HSU/minecraftStartBot: A discord bot which can start/shutdown minecraft with using discord bot.",
+    "description": "A discord bot which can start/shutdown minecraft with using discord bot. - Charlene-HSU/minecraftStartBot",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:19.962Z"
+  },
+  "https://github.com/Charlene-HSU/WorldBorder": {
+    "url": "https://github.com/Charlene-HSU/WorldBorder",
+    "title": "GitHub - Charlene-HSU/WorldBorder: A minecraft plugins which can count the distance between plyaer and worldborder.",
+    "description": "A minecraft plugins which can count the distance between plyaer and worldborder. - Charlene-HSU/WorldBorder",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:20.494Z"
+  },
+  "https://github.com/Charlene-HSU/GoldenKillReward": {
+    "url": "https://github.com/Charlene-HSU/GoldenKillReward",
+    "title": "GitHub - Charlene-HSU/GoldenKillReward",
+    "description": "Contribute to Charlene-HSU/GoldenKillReward development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:20.938Z"
+  },
+  "https://github.com/Charlene-HSU/VocabularyTestSystem": {
+    "url": "https://github.com/Charlene-HSU/VocabularyTestSystem",
+    "title": "GitHub - Charlene-HSU/VocabularyTestSystem",
+    "description": "Contribute to Charlene-HSU/VocabularyTestSystem development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-10T04:54:21.400Z"
   }
 }

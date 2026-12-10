@@ -232,6 +232,7 @@ export const SiteContentSchema = z.object({
         title: BilingualObjectSchema,
         prompt: z.string().min(1),
         listAriaLabel: BilingualObjectSchema,
+        groupsAriaLabel: BilingualObjectSchema,
         terminalTitleTemplate: z.string().min(1),
         coverAltTemplate: BilingualObjectSchema,
         statuses: z.object({
@@ -444,8 +445,16 @@ export const ProjectItemSchema = z.object({
 
 export type ProjectItem = z.infer<typeof ProjectItemSchema>;
 
-export const ProjectsContentSchema = z.object({
+export const ProjectGroupSchema = z.object({
+  id: z.string().min(1),
+  title: BilingualObjectSchema,
   items: yamlList(ProjectItemSchema),
+});
+
+export type ProjectGroup = z.infer<typeof ProjectGroupSchema>;
+
+export const ProjectsContentSchema = z.object({
+  groups: yamlList(ProjectGroupSchema),
 });
 
 export type ProjectsContent = z.infer<typeof ProjectsContentSchema>;

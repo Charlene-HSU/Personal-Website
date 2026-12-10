@@ -7,7 +7,14 @@ import { ResponsiveImage } from "@/components/responsive-image";
 import { Terminal } from "@/components/terminal";
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { computeProjectBadgeStatus, getProjectCoverAsset, projects, site } from "@/lib/content";
+import { TabsList, TabsPanel, TabsRoot, TabsTab } from "@/components/ui/tabs";
+import {
+  computeProjectBadgeStatus,
+  getProjectCoverAsset,
+  projectItems,
+  projects,
+  site,
+} from "@/lib/content";
 import { formatTemplate, useI18n } from "@/lib/i18n";
 import { BrandIcon } from "@/lib/icons";
 import { getMarkdownContent } from "@/lib/markdown";
@@ -20,16 +27,6 @@ const statusVariantMap: Record<ProjectStatus, BadgeVariant> = {
   wip: "yellow",
   archived: "red",
 };
-
-/**
- * Corner rule: the tiles and the panel read as one shape. On mobile the tiles
- * stack above the panel; from md up they sit to its left.
- */
-function getTileCornerClasses(index: number, total: number): string {
-  const isFirst = index === 0;
-  const isLast = index === total - 1;
-  return cn("rounded-sm", isFirst && "rounded-t-xl md:rounded-tr-sm", isLast && "md:rounded-bl-xl");
-}
 
 function ProjectDetailContent({
   project,
@@ -102,10 +99,14 @@ export function ProjectsSection() {
   const navigate = useNavigate();
   const hydrated = useHydrated();
 
+  const groups = projects.groups.filter((group) => group.items.length > 0);
+
   // The prerendered HTML always shows the first project; apply `?p=` after hydration.
   const requestedId = hydrated ? search.p : undefined;
-  const selectedProject =
-    projects.items.find((item) => item.id === requestedId) ?? projects.items[0];
+  const selectedProject = projectItems.find((item) => item.id === requestedId) ?? projectItems[0];
+  const selectedGroup = groups.find((group) =>
+    group.items.some((item) => item.id === selectedProject?.id),
+  );
 
   const handleSelectProject = (projectId: string) => {
     void navigate({
@@ -117,13 +118,21 @@ export function ProjectsSection() {
     });
   };
 
+  // Switching tabs selects the first project of that group, so the panel follows.
+  const handleSelectGroup = (groupId: unknown) => {
+    const firstItem = groups.find((group) => group.id === groupId)?.items[0];
+    if (firstItem) {
+      handleSelectProject(firstItem.id);
+    }
+  };
+
   const header = {
     id: "projects",
     comment: t(site.ui.sections.projects.comment),
     title: t(site.ui.sections.projects.title),
   };
 
-  if (!selectedProject) {
+  if (!selectedProject || !selectedGroup) {
     return (
       <SectionShell {...header}>
         <p className="font-mono text-body text-gray">{t(site.ui.sections.projects.empty)}</p>
@@ -133,79 +142,97 @@ export function ProjectsSection() {
 
   return (
     <SectionShell
-      id="projects"
-      comment={t(site.ui.sections.projects.comment)}
-      title={t(site.ui.sections.projects.title)}
+      {...header}
       headerRight={
         <span className="font-mono text-body text-gray">{site.ui.sections.projects.prompt}</span>
       }
     >
-      {/* Tiles stack above the panel on mobile and sit beside it from md up. */}
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-12">
-        <div
-          role="group"
-          aria-label={t(site.ui.sections.projects.listAriaLabel)}
-          className="flex flex-col gap-2 md:col-span-5"
-        >
-          {projects.items.map((item, idx) => {
-            const isSelected = item.id === selectedProject.id;
-            const badgeStatus = computeProjectBadgeStatus(item);
-            return (
-              <Button
-                key={item.id}
-                variant="outline"
-                onClick={() => handleSelectProject(item.id)}
-                aria-pressed={isSelected}
-                className={cn(
-                  // Lift on hover; reduced-motion visitors only get the color change.
-                  "h-auto w-full flex-col items-start justify-start gap-3 p-5 text-left transition motion-safe:hover:-translate-y-1",
-                  getTileCornerClasses(idx, projects.items.length),
-                  isSelected && "border-green bg-surface",
-                )}
-              >
-                <span className="flex w-full items-center justify-between gap-2">
-                  <span
-                    className={cn(
-                      "font-mono text-h2 font-bold",
-                      isSelected ? "text-green" : "text-foreground",
-                    )}
-                  >
-                    {t(item.name)}
-                  </span>
-                  <Badge variant={statusVariantMap[badgeStatus]}>
-                    {t(site.ui.sections.projects.statuses[badgeStatus])}
-                  </Badge>
-                </span>
-                <span className="line-clamp-2 font-sans text-body font-normal text-gray">
-                  {t(item.summary)}
-                </span>
-                <span className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <Badge key={tag} variant="default">
-                      {tag}
-                    </Badge>
-                  ))}
-                </span>
-              </Button>
-            );
-          })}
-        </div>
-
-        <div className="md:col-span-7">
-          <Terminal
-            title={formatTemplate(site.ui.sections.projects.terminalTitleTemplate, {
-              id: selectedProject.id,
-            })}
-            className="h-full rounded-b-xl rounded-t-sm md:rounded-l-sm md:rounded-r-xl"
-            aria-live="polite"
+      <TabsRoot value={selectedGroup.id} onValueChange={handleSelectGroup}>
+        {groups.length > 1 ? (
+          <TabsList
+            aria-label={t(site.ui.sections.projects.groupsAriaLabel)}
+            className="self-start rounded-none"
           >
-            <ProjectDetailContent
-              project={selectedProject}
-              isFirstProject={selectedProject.id === projects.items[0]?.id}
-            />
-          </Terminal>
+            {groups.map((group) => (
+              <TabsTab key={group.id} value={group.id} className="rounded-none">
+                {t(group.title)}
+              </TabsTab>
+            ))}
+          </TabsList>
+        ) : null}
+
+        {/* Tiles stack above the panel on mobile and sit beside it from md up. */}
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-12">
+          <div className="md:col-span-5">
+            {groups.map((group) => (
+              <TabsPanel
+                key={group.id}
+                value={group.id}
+                aria-label={t(site.ui.sections.projects.listAriaLabel)}
+                className="flex flex-col gap-2 border-0 bg-transparent p-0"
+              >
+                {group.items.map((item) => {
+                  const isSelected = item.id === selectedProject.id;
+                  const badgeStatus = computeProjectBadgeStatus(item);
+                  return (
+                    <Button
+                      key={item.id}
+                      variant="outline"
+                      onClick={() => handleSelectProject(item.id)}
+                      aria-pressed={isSelected}
+                      className={cn(
+                        // Lift on hover; reduced-motion visitors only get the color change.
+                        "h-auto w-full flex-col items-start justify-start gap-3 p-5 text-left transition motion-safe:hover:-translate-y-1",
+                        "rounded-none",
+                        isSelected && "border-green bg-surface",
+                      )}
+                    >
+                      <span className="flex w-full items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "font-mono text-h2 font-bold",
+                            isSelected ? "text-green" : "text-foreground",
+                          )}
+                        >
+                          {t(item.name)}
+                        </span>
+                        <Badge variant={statusVariantMap[badgeStatus]} className="shrink-0">
+                          {t(site.ui.sections.projects.statuses[badgeStatus])}
+                        </Badge>
+                      </span>
+                      <span className="line-clamp-2 font-sans text-body font-normal text-gray">
+                        {t(item.summary)}
+                      </span>
+                      <span className="flex flex-wrap gap-1.5">
+                        {item.tags.map((tag) => (
+                          <Badge key={tag} variant="default">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </span>
+                    </Button>
+                  );
+                })}
+              </TabsPanel>
+            ))}
+          </div>
+
+          <div className="md:col-span-7">
+            <Terminal
+              title={formatTemplate(site.ui.sections.projects.terminalTitleTemplate, {
+                id: selectedProject.id,
+              })}
+              className="h-full rounded-none"
+              aria-live="polite"
+            >
+              <ProjectDetailContent
+                project={selectedProject}
+                isFirstProject={selectedProject.id === projectItems[0]?.id}
+              />
+            </Terminal>
+          </div>
         </div>
-      </div>
+      </TabsRoot>
     </SectionShell>
   );
 }
