@@ -191,3 +191,34 @@ Architecture, design tokens and coding rules are in [`AGENTS.md`](./AGENTS.md). 
 ## License
 
 The code is under the [MIT License](./LICENSE). Written content and images are © Charlene Hsu, all rights reserved.
+
+## 作業紀錄：revert 與 A/B 版本
+
+### git revert
+
+`0ad45d6 style(projects): enlarge project tile titles to text-h1` 把作品列表卡片的標題從 `text-h2`（24px）放大成 `text-h1`（32px）。實際在瀏覽器看過後發現，作品列表只佔左側 5/12 的寬度，標題放大後會擠到右邊的狀態標籤，整個列表也比右邊的詳細面板長很多，閱讀起來反而更亂。
+
+因此用 `git revert` 產生 `Revert "style(projects): enlarge project tile titles to text-h1"`，而不是用 `git reset` 刪掉那個 commit：revert 會新增一筆反向的 commit，原本的嘗試和撤回的理由都留在歷史裡，也不會改寫已經推到遠端的紀錄。
+
+### A/B 版本：作品集頁面的排版
+
+兩個分支都從同一個 commit（`feat(projects): add five real projects…`，加入五個專案的內容）分出去，只差在作品集頁面怎麼呈現：
+
+|      | `feature/A`（採用）                                                           | `feature/B`（未採用）            |
+| ---- | ----------------------------------------------------------------------------- | -------------------------------- |
+| 排版 | 左邊是專案卡片列表，右邊是終端機風格的詳細面板                                | 兩欄的卡片網格，每張卡片自成一格 |
+| 內容 | 摘要、標籤、連結，加上每個專案的 Markdown 詳細介紹                            | 只有摘要、標籤和連結             |
+| 互動 | 點卡片切換右邊的面板，網址帶 `?p=<id>` 可以直接分享某個專案；hover 時卡片上浮 | hover 時卡片上浮、邊框變綠       |
+
+**採用 A 的原因**
+
+- A 能放每個專案的詳細介紹（功能、架構、進度），B 只能放一兩句摘要，資訊量差很多。
+- A 的 `?p=<id>` 讓我可以把某一個專案的網址直接傳給別人。
+- 終端機面板和 About 頁的視窗是同一個元件，整個網站的風格比較一致。
+
+**沒有採用 B 的原因**
+
+- B 一眼就能看到所有專案，專案很多時比較好瀏覽，這是它的優點。
+- 但它放不下詳細介紹，已經寫好的 Markdown 內容會用不到；專案數是奇數時，最後一列也只剩一張卡片，版面不平均。
+
+所以合併 `feature/A` 的 PR，`feature/B` 的 PR 保留不合併並關閉。

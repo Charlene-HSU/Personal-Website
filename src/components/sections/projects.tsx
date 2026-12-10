@@ -157,7 +157,8 @@ export function ProjectsSection() {
                 onClick={() => handleSelectProject(item.id)}
                 aria-pressed={isSelected}
                 className={cn(
-                  "h-auto w-full flex-col items-start justify-start gap-3 p-5 text-left",
+                  // Lift on hover; reduced-motion visitors only get the color change.
+                  "h-auto w-full flex-col items-start justify-start gap-3 p-5 text-left transition motion-safe:hover:-translate-y-1",
                   getTileCornerClasses(idx, projects.items.length),
                   isSelected && "border-green bg-surface",
                 )}
