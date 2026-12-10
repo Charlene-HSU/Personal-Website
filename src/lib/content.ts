@@ -35,6 +35,8 @@ export const profile: ProfileContent = ProfileContentSchema.parse(profileRaw);
 export const skills: SkillsContent = SkillsContentSchema.parse(skillsRaw);
 export const experience: ExperienceContent = ExperienceContentSchema.parse(experienceRaw);
 export const projects: ProjectsContent = ProjectsContentSchema.parse(projectsRaw);
+/** Every project across all groups, in page order. */
+export const projectItems: ProjectItem[] = projects.groups.flatMap((group) => group.items);
 export const friends: FriendsContent = FriendsContentSchema.parse(friendsRaw);
 export const contact: ContactContent = ContactContentSchema.parse(contactRaw);
 export const ogCache: OgCache = OgCacheSchema.parse(ogCacheRaw);

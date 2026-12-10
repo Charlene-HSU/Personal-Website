@@ -1,84 +1,194 @@
-# Projects shown on the Projects page, in this order. The first one is selected by default.
+# Projects shown on the Projects page, grouped by period. Each group is one tab;
+# the first project of the first group is selected by default.
+# Add, rename, reorder or remove groups freely. A group with no items is hidden.
 #
 # Each item:
-#   id: also used in the URL (?p=<id>) and the body file name
+#   id: unique across all groups; also used in the URL (?p=<id>) and the body file name
 #   status: active | wip | archived
 #   period: start and end (YYYY-MM). `end: null` means Present.
 #   cover: optional image file in src/assets/projects/
-#   links: type is github | demo | docs (only public URLs)
+#   links: type is github | demo | docs (only public URLs); `label` is optional
 #   body: optional Markdown in md/projects/<id>.<lang>.md
-items:
-  - id: personal-website
-    name:
-      en: Personal Website
-      zh-TW: 個人網站
-    status: active
-    period:
-      start: "2026-09"
-      end: null
-    featured: true
-    tags:
-      - React
-      - TypeScript
-      - Tailwind CSS
-      - k3s
-    summary:
-      en: This site. About all information you can know.
-      zh-TW: 就是這個網站。關於我能讓大家知道的一切。
-    links:
-      - type: github
-        url: https://github.com/Charlene-HSU/Personal-Website
-      - type: demo
-        url: https://wowkfccc.link
-    body: projects/personal-website
+groups:
+  - id: university
+    title:
+      en: University
+      zh-TW: 大學
+    items:
+      - id: personal-website
+        name:
+          en: Personal Website
+          zh-TW: 個人網站
+        status: active
+        period:
+          start: "2026-09"
+          end: null
+        featured: true
+        tags:
+          - React
+          - TypeScript
+          - Tailwind CSS
+          - k3s
+        summary:
+          en: This site. About all information you can know.
+          zh-TW: 就是這個網站。關於我能讓大家知道的一切。
+        links:
+          - type: github
+            url: https://github.com/Charlene-HSU/Personal-Website
+          - type: demo
+            url: https://wowkfccc.link
+        body: projects/personal-website
 
-  - id: status-web
-    name: Status-Web
-    status: active
-    period:
-      start: "2026-11"
-      end: null
-    tags:
-      - Go
-      - React
-      - Kubernetes
-    summary:
-      en: A public status page and a private ops dashboard for the services on my self-hosted k3s cluster.
-      zh-TW: 為自架 k3s 叢集上的服務做的公開狀態頁，順便搞了個內部監控儀表板。
-    links:
-      - type: demo
-        url: https://status.wowkfccc.link
-    body: projects/status-web
+      - id: status-web
+        name: Status-Web
+        status: active
+        period:
+          start: "2026-11"
+          end: null
+        tags:
+          - Go
+          - React
+          - Kubernetes
+        summary:
+          en: A public status page and a private ops dashboard for the services on my self-hosted k3s cluster.
+          zh-TW: 為自架 k3s 叢集上的服務做的公開狀態頁，順便搞了個內部監控儀表板。
+        links:
+          - type: demo
+            url: https://status.wowkfccc.link
+        body: projects/status-web
 
-  - id: weekscope
-    name: 規劃行程工具
-    status: wip
-    period:
-      start: "2026-12"
-      end: null
-    tags:
-      - FastAPI
-      - React
-      - PostgreSQL
-    summary:
-      en: A weekly planner that fits tasks around working hours, calendar events and deadlines, and warns when a deadline will be missed.
-      zh-TW: 由於我一天的 TODO 有點太多，所以需要一個工具依照工作時段、行事曆和截止日幫我安排規劃，
-    links:
-      - type: demo
-        url: https://scope.wowkfccc.link/
-    body: projects/weekscope
+      - id: weekscope
+        name: 規劃行程工具
+        status: wip
+        period:
+          start: "2026-12"
+          end: null
+        tags:
+          - FastAPI
+          - React
+          - PostgreSQL
+        summary:
+          en: A weekly planner that fits tasks around working hours, calendar events and deadlines, and warns when a deadline will be missed.
+          zh-TW: 由於我一天的 TODO 有點太多，所以需要一個工具依照工作時段、行事曆和截止日幫我安排規劃，
+        links:
+          - type: demo
+            url: https://scope.wowkfccc.link/
+        body: projects/weekscope
 
-  - id: discord-bot
-    name: MCP 工具
-    status: active
-    period:
-      start: "2026-10"
-      end: null
-    tags:
-      - Python
-      - discord.py
-      - MCP
-    summary:
-      en: A Discord bot that forwards requests to Claude Code and an MCP server, then posts the results back to the channel.
-      zh-TW: 把 Discord 當成輸入介面的機器人：收到訊息後交給 Claude Code 與 MCP server 處理，再把結果回傳到頻道。
-    body: projects/discord-bot
+      - id: discord-bot
+        name: MCP 工具
+        status: active
+        period:
+          start: "2026-10"
+          end: null
+        tags:
+          - Python
+          - discord.py
+          - MCP
+        summary:
+          en: A Discord bot that forwards requests to Claude Code and an MCP server, then posts the results back to the channel.
+          zh-TW: 把 Discord 當成輸入介面的機器人：收到訊息後交給 Claude Code 與 MCP server 處理，再把結果回傳到頻道。
+        body: projects/discord-bot
+
+  - id: high-school
+    title:
+      en: High school
+      zh-TW: 高中
+    items:
+      - id: mc-load-prediction
+        name:
+          en: "Science Fair: Minecraft Server Load Prediction"
+          zh-TW: 國際科展：Minecraft 伺服器負載預測
+        status: archived
+        period:
+          start: "2025-05"
+          end: "2026-04"
+        featured: true
+        tags:
+          - Java
+          - Python
+          - Machine Learning
+          - MySQL
+        summary:
+          en: My science fair research. It logs what players do, classifies them into player types, and predicts server load so the server can save energy.
+          zh-TW: 我的科展研究：記錄玩家行為、把玩家分類成不同類型，再預測伺服器負載，讓伺服器能依需求節省能源。
+        links:
+          - type: github
+            label: LogPlayerAction
+            url: https://github.com/Charlene-HSU/LogPlayerAction_paper
+          - type: github
+            label: K-Means
+            url: https://github.com/Charlene-HSU/2026TISF_Kmeans
+          - type: github
+            label: MLP Classifier
+            url: https://github.com/Charlene-HSU/mlp_player_classifier
+          - type: github
+            label: MLR Load Predictor
+            url: https://github.com/Charlene-HSU/MLRLoadPredictor
+          - type: github
+            label: Orchestrator
+            url: https://github.com/Charlene-HSU/orchestrator-core
+          - type: github
+            label: Player Simulator
+            url: https://github.com/Charlene-HSU/MinecraftPlayerSIM
+        body: projects/mc-load-prediction
+
+      - id: minecraft-start-bot
+        name:
+          en: Minecraft Server Discord Bot
+          zh-TW: Minecraft 開服 Discord Bot
+        status: archived
+        period:
+          start: "2025-05"
+          end: "2026-03"
+        tags:
+          - Java
+          - Discord
+        summary:
+          en: A Discord bot that picks, starts and stops Minecraft servers remotely, and can grant operator rights.
+          zh-TW: 在 Discord 上遠端選擇、啟動與關閉 Minecraft 伺服器的機器人，也能直接給玩家管理員權限。
+        links:
+          - type: github
+            url: https://github.com/Charlene-HSU/minecraftStartBot
+        body: projects/minecraft-start-bot
+
+      - id: minecraft-plugins
+        name:
+          en: Minecraft Plugins
+          zh-TW: Minecraft 插件
+        status: archived
+        period:
+          start: "2025-05"
+          end: "2025-09"
+        tags:
+          - Java
+          - Paper
+        summary:
+          en: Small plugins for Spigot and Paper servers, such as showing the distance to the world border and rewarding PvP kills.
+          zh-TW: Spigot / Paper 伺服器的小插件，例如計算玩家與世界邊界的距離、PvP 擊殺時給予獎勵。
+        links:
+          - type: github
+            label: WorldBorder
+            url: https://github.com/Charlene-HSU/WorldBorder
+          - type: github
+            label: GoldenKillReward
+            url: https://github.com/Charlene-HSU/GoldenKillReward
+        body: projects/minecraft-plugins
+
+      - id: vocabulary-test-system
+        name:
+          en: Vocabulary Test System
+          zh-TW: 單字測驗系統
+        status: archived
+        period:
+          start: "2025-07"
+          end: "2025-10"
+        tags:
+          - Python
+        summary:
+          en: Turns a word list into a multiple-choice cloze test and an answer sheet, both exported as PDF.
+          zh-TW: 匯入單字表，自動產生四選一的克漏字考卷和答案卷，並輸出成 PDF。
+        links:
+          - type: github
+            url: https://github.com/Charlene-HSU/VocabularyTestSystem
+        body: projects/vocabulary-test-system

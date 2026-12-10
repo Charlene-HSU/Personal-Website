@@ -1,4 +1,4 @@
-import { projects, site } from "@/lib/content";
+import { projectItems, site } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { getBlogPosts } from "@/lib/markdown";
 
@@ -28,7 +28,7 @@ export function getShortcuts(lang: Lang, now: Date): Shortcut[] {
   const { recentDays, limit } = site.shortcuts;
 
   const candidates: Shortcut[] = [
-    ...projects.items.map((project): Shortcut => ({
+    ...projectItems.map((project): Shortcut => ({
       kind: "project",
       id: project.id,
       date: project.updated ?? project.period.start,

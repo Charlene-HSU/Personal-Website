@@ -273,7 +273,8 @@ export function collectAllTargetUrls(rootDir = ROOT_DIR) {
   const projectsPath = path.join(rootDir, "src/content/projects.yaml");
   if (fs.existsSync(projectsPath)) {
     const projectsData = YAML.parse(fs.readFileSync(projectsPath, "utf-8"));
-    for (const item of projectsData?.items ?? []) {
+    const items = (projectsData?.groups ?? []).flatMap((group) => group?.items ?? []);
+    for (const item of items) {
       for (const link of item.links ?? []) {
         if (typeof link.url === "string" && link.url.startsWith("https://")) {
           urls.add(link.url);

@@ -109,10 +109,13 @@ describe("Content schemas and references", () => {
 
   it("validates projects.yaml, unique IDs, covers, and body markdown files", () => {
     const projects = ProjectsContentSchema.parse(loadYaml("projects.yaml"));
-    const ids = projects.items.map((item) => item.id);
+    const groupIds = projects.groups.map((group) => group.id);
+    expect(new Set(groupIds).size).toBe(groupIds.length);
+    const items = projects.groups.flatMap((group) => group.items);
+    const ids = items.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
 
-    for (const item of projects.items) {
+    for (const item of items) {
       // Ask the site's own lookup, so a wrong case or an unsupported format fails here too.
       if (item.cover) {
         expect(

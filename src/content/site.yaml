@@ -295,6 +295,9 @@ ui:
       listAriaLabel:
         en: Project list
         zh-TW: 專案列表
+      groupsAriaLabel:
+        en: Project periods
+        zh-TW: 專案時期
       terminalTitleTemplate: "~/projects/{id}"
       coverAltTemplate:
         en: "Cover image for {name}"
