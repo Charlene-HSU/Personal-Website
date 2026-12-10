@@ -14,7 +14,7 @@ items:
       zh-TW: 個人網站
     status: active
     period:
-      start: "2026-10"
+      start: "2026-09"
       end: null
     featured: true
     tags:
@@ -23,8 +23,8 @@ items:
       - Tailwind CSS
       - k3s
     summary:
-      en: This site. A bilingual, terminal-styled portfolio with a blog, prerendered into static pages and served from my home k3s cluster.
-      zh-TW: 就是這個網站。中英雙語、終端機風格的作品集與部落格，預先渲染成靜態頁面，跑在我家裡的 k3s 叢集上。
+      en: This site. About all information you can know.
+      zh-TW: 就是這個網站。關於我能讓大家知道的一切。
     links:
       - type: github
         url: https://github.com/Charlene-HSU/Personal-Website
@@ -36,7 +36,7 @@ items:
     name: Status-Web
     status: active
     period:
-      start: "2026-12"
+      start: "2026-11"
       end: null
     tags:
       - Go
@@ -44,14 +44,14 @@ items:
       - Kubernetes
     summary:
       en: A public status page and a private ops dashboard for the services on my self-hosted k3s cluster.
-      zh-TW: 為自架 k3s 叢集上的服務做的公開狀態頁，以及需要登入的內部監控儀表板。
+      zh-TW: 為自架 k3s 叢集上的服務做的公開狀態頁，順便搞了個內部監控儀表板。
     links:
       - type: demo
         url: https://status.wowkfccc.link
     body: projects/status-web
 
   - id: weekscope
-    name: Weekscope
+    name: 規劃行程工具
     status: wip
     period:
       start: "2026-12"
@@ -62,34 +62,17 @@ items:
       - PostgreSQL
     summary:
       en: A weekly planner that fits tasks around working hours, calendar events and deadlines, and warns when a deadline will be missed.
-      zh-TW: 依照工作時段、行事曆和截止日安排一週工作的規劃工具，來不及完成時會提早提醒。
+      zh-TW: 由於我一天的 TODO 有點太多，所以需要一個工具依照工作時段、行事曆和截止日幫我安排規劃，
     links:
-      - type: github
-        url: https://github.com/Charlene-HSU/weekscope
+      - type: demo
+        url: https://scope.wowkfccc.link/
     body: projects/weekscope
 
-  - id: gongxu-radar
-    name:
-      en: gongxu-radar
-      zh-TW: 工序雷達
-    status: wip
-    period:
-      start: "2026-12"
-      end: null
-    tags:
-      - Python
-      - Next.js
-      - LINE
-    summary:
-      en: A scheduling assistant for interior design firms. Crews report delays on LINE, and it proposes a new schedule with as few changes as possible.
-      zh-TW: 給室內設計公司的工班調度助手：工班用 LINE 回報進度，系統試算影響並提出改動最少的重排方案。
-    body: projects/gongxu-radar
-
   - id: discord-bot
-    name: Discord Bot
-    status: wip
+    name: MCP 工具
+    status: active
     period:
-      start: "2026-11"
+      start: "2026-10"
       end: null
     tags:
       - Python
