@@ -155,7 +155,7 @@ groups:
       - id: minecraft-plugins
         name:
           en: Minecraft Plugins
-          zh-TW: Minecraft 外掛
+          zh-TW: Minecraft 插件
         status: archived
         period:
           start: "2025-05"
@@ -165,7 +165,7 @@ groups:
           - Paper
         summary:
           en: Small plugins for Spigot and Paper servers, such as showing the distance to the world border and rewarding PvP kills.
-          zh-TW: Spigot / Paper 伺服器的小外掛，例如計算玩家與世界邊界的距離、PvP 擊殺時給予獎勵。
+          zh-TW: Spigot / Paper 伺服器的小插件，例如計算玩家與世界邊界的距離、PvP 擊殺時給予獎勵。
         links:
           - type: github
             label: WorldBorder
