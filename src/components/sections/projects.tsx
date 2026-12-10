@@ -165,7 +165,7 @@ export function ProjectsSection() {
                 <span className="flex w-full items-center justify-between gap-2">
                   <span
                     className={cn(
-                      "font-mono text-h2 font-bold",
+                      "font-mono text-h1 font-bold",
                       isSelected ? "text-green" : "text-foreground",
                     )}
                   >
