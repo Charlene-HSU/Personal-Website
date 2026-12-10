@@ -97,8 +97,8 @@ groups:
     items:
       - id: mc-load-prediction
         name:
-          en: Minecraft Server Load Prediction
-          zh-TW: Minecraft 伺服器負載預測
+          en: International Science Fair
+          zh-TW: 國際科展
         status: archived
         period:
           start: "2025-05"
